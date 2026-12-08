@@ -66,7 +66,7 @@ $$ \text{총 소요 시간} = \text{이동 시간 (Kakao 길찾기)} + (\text{�
 | AI/LLM | Google Gemini 2.5 Flash Lite (실패 시 1.5 Flash로 대체) |
 | DB | SQLite (개발) / PostgreSQL (운영) |
 | 외부 API | 공공데이터포털 (실시간 대기현황, 민원실 정보), Kakao Mobility Directions, Kakao Local Keyword Search |
-| 배포 | Vercel (Django 서버리스, `vercel.json`) — https://minwon-on.vercel.app |
+| 배포 | Vercel (Django 서버리스, `vercel.json`, `main` push 시 자동 배포) — https://minwon-on.vercel.app |
 
 ---
 
