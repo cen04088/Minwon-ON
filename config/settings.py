@@ -76,10 +76,17 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
+# Vercel 서버리스에는 collectstatic 단계가 없으므로, static/ 원본을 whitenoise가 바로 내준다.
+if os.environ.get('VERCEL'):
+    STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
+    WHITENOISE_USE_FINDERS = True
+    DATABASES['default']['NAME'] = '/tmp/db.sqlite3'  # 모델이 없어 DB는 쓰지 않지만, 쓰기 가능한 경로로 둔다
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # 공공데이터포털 API 키
-PUBLIC_DATA_API_KEY = os.environ.get('PUBLIC_DATA_API_KEY', '')
+# Vercel은 PUBLIC_ 접두사를 공개값으로 취급하므로 DATA_API_KEY 이름도 받는다.
+PUBLIC_DATA_API_KEY = os.environ.get('DATA_API_KEY') or os.environ.get('PUBLIC_DATA_API_KEY', '')
 
 # data.go.kr 에서 발급받은 실제 엔드포인트로 교체하세요
 WAITING_API_URL     = os.environ.get('WAITING_API_URL',     'https://api.odcloud.kr/api/WAITING_ENDPOINT')
